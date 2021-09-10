@@ -1,0 +1,16 @@
+Welcome to the opal wiki!
+# ****Necessary changes for scala 2.13****#
+currently working with scala 2.13.6. These are some changes i made.
+## 1. Changed arrows ##
+* changed → to ->
+* changed ← to <-
+* changed ⇒ to =>
+
+## 2. Made some APIs of scala 2.13 available on scala 2.12 ##
+i followed the instructions written on this page. https://github.com/scala/scala-collection-compat but i made a small change. i didnt use **import scala.collection.compat._** as it gave an error "cannot resolve symbol compat". so instead, i used **import scala.compat._** i found about it in this page https://dotty.epfl.ch/api/scala/compat.html . i also changed .to[List] to .to(List)
+## 3. changed .next to .next()
+
+
+
+## 4. added "-Wconf:cat=lint-multiarg-infix:silent" to scalac.options.local
+i was getting an error "multiarg infix syntax looks like a tuple and will be deprecated" on multiple lines, and writing "-Wconf:cat=lint-multiarg-infix:silent" in scalac.options.local made it go away.
