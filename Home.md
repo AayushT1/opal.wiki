@@ -16,3 +16,5 @@ i followed the instructions written on this page. https://github.com/scala/scala
 i was getting an error "multiarg infix syntax looks like a tuple and will be deprecated" on multiple lines, and writing "-Wconf:cat=lint-multiarg-infix:silent" in scalac.options.local made it go away. https://github.com/http4s/http4s/issues/3719
 
 ## 5. changed .dequeue to .dequeue(), .pop to .pop()
+## 6. changed a line in the fileUIDSet.scala
+In the function "def ++(es: UIDSet[T]): UIDSet[T] = {" , i changed "case _ => es + value" to "case _ => es.add(value)"  
