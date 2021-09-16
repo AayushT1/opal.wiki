@@ -17,4 +17,6 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 
 ## 5. changed .dequeue to .dequeue(), .pop to .pop()
 ## 6. changed a line in the fileUIDSet.scala
-In the function "def ++(es: UIDSet[T]): UIDSet[T] = {" , i changed "case _ => es + value" to "case _ => es.add(value)"  
+1. changed "case _ => es + value" to "case _ => es.add(value)".
+2. changed "case 2 => this + es.head + es.last" to "case 20=>(this + es.head).add(es.last)".
+3. changed "case _ => this.foldLeft(es)(_ + _)" to "case _ => this.foldLeft(es)((x,y)=> x.add(y))".
