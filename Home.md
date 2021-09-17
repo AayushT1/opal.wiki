@@ -20,3 +20,4 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 1. changed "case _ => es + value" to "case _ => es.add(value)".
 2. changed "case 2 => this + es.head + es.last" to "case 20=>(this + es.head).add(es.last)".
 3. changed "case _ => this.foldLeft(es)(_ + _)" to "case _ => this.foldLeft(es)((x,y)=> x.add(y))".
+4. changed "private[opalj] def +!(e: T): UIDSet[T] = this + e" to "private[opalj] def +!(e: T): UIDSet[T] = this.add(e)".
