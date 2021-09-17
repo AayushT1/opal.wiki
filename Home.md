@@ -22,7 +22,7 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 3. changed "case _ => this.foldLeft(es)(_ + _)" to "case _ => this.foldLeft(es)((x,y)=> x.add(y))".
 4. changed "private[opalj] def +!(e: T): UIDSet[T] = this + e" to "private[opalj] def +!(e: T): UIDSet[T] = this.add(e)".
 
-##7. changed "next" functions to "next()" in some files.
+## 7. changed "next" functions to "next()" in some files.
 1. In the file Ref2List.scala : in the method "override def iterator: RefIterator[T] = {", i changed  "def next: T = {" to  "def next(): T = {".
 2. In the file UIDSet.scala : in the method " def iterator: RefIterator[T] = new RefIterator[T] {", i´changed "def next: T = {" to "def next(): T = {" 
 3. In the file UIDTrieSet.scala: in the method "override def iterator: RefIterator[T] = new RefIterator[T] {", changed "def next: T = {" to "def next(): T = {".
