@@ -33,6 +33,9 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 8. In the file IntList.scala : changed "def next: Int = {" to "def next(): Int = {".
 9. In the file IntArraySet.scala : changed "def next: Int = {" to "def next(): Int = {".
 10. In the file Int2List.scala : changed "def next: Int = {" to "def next(): Int = {".
+11. In the file LongIterator.scala : changed "override def next(): Long = {" to "override def next: Long = {".
+12. In the file RefIterator.scala : changed "def next: (T, X) = (self.next(), that.next())" to "def next(): (T, X) = (self.next(), that.next())".
+13. In the file RefIterator.scala : changed "def next: (T, Int) = { val ret = (self.next(), idx); idx += 1; ret }" to "def next(): (T, Int) = { val ret = (self.next(), idx); idx += 1; ret }".
 
 ##8. changed "if(isEmpty)" to "if(this.empty)" in the file Chain.scala
 In the method "private[opalj] def copy[X >: T](): (Chain[X], :&:[X]) = {" , changed if(isEmpty) to if(this.isEmpty)
