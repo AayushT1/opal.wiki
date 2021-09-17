@@ -22,7 +22,17 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 3. changed "case _ => this.foldLeft(es)(_ + _)" to "case _ => this.foldLeft(es)((x,y)=> x.add(y))".
 4. changed "private[opalj] def +!(e: T): UIDSet[T] = this + e" to "private[opalj] def +!(e: T): UIDSet[T] = this.add(e)".
 
-##7. changed "next" functions in some files.
+##7. changed "next" functions to "next()" in some files.
 1. In the file Ref2List.scala : in the method "override def iterator: RefIterator[T] = {", i changed  "def next: T = {" to  "def next(): T = {".
 2. In the file UIDSet.scala : in the method " def iterator: RefIterator[T] = new RefIterator[T] {", i´changed "def next: T = {" to "def next(): T = {" 
-3. In the file UIDTrieSet.scala: in the methid "override def iterator: RefIterator[T] = new RefIterator[T] {", changed "def next: T = {" to "def next(): T = {".
+3. In the file UIDTrieSet.scala: in the method "override def iterator: RefIterator[T] = new RefIterator[T] {", changed "def next: T = {" to "def next(): T = {".
+4. In the file LongTrieSet.scala : changed "def next: Long = {" to "def next(): Long = {"
+5. In the file LongList.scala : "changed "def next: Long = {" to "def next(): Long = {"
+6. In the file LongLinkedTrieSet.scala : changed "override def next: Long = {" to "override def next(): Long = {".
+7. In the file Long2List.scala : changed "def next: Long = {" to "def next(): Long = {".
+8. In the file IntList.scala : changed "def next: Int = {" to "def next(): Int = {".
+9. In the file IntArraySet.scala : changed "def next: Int = {" to "def next(): Int = {".
+10. In the file Int2List.scala : changed "def next: Int = {" to "def next(): Int = {".
+
+##8. changed "if(isEmpty)" to "if(this.empty)" in the file Chain.scala
+In the method "private[opalj] def copy[X >: T](): (Chain[X], :&:[X]) = {" , changed if(isEmpty) to if(this.isEmpty)
