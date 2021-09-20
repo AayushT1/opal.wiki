@@ -39,3 +39,6 @@ i was getting an error "multiarg infix syntax looks like a tuple and will be dep
 
 ##8. changed "if(isEmpty)" to "if(this.empty)" in the file Chain.scala
 In the method "private[opalj] def copy[X >: T](): (Chain[X], :&:[X]) = {" , changed if(isEmpty) to if(this.isEmpty)
+
+##9. removed brackets in one file
+In the file ConstArray.scala, there was an error with the line while (thisIt.hasNext && thisIt() == thatIt()) { /*continue*/ }. The error went away when i removed the brackets from thisIt() and thatIt().
