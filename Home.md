@@ -44,5 +44,19 @@ In the method "private[opalj] def copy[X >: T](): (Chain[X], :&:[X]) = {" , chan
 In the file ConstArray.scala, there was an error with the line while (thisIt.hasNext && thisIt() == thatIt()) { /*continue*/ }. The error went away when i removed the brackets from thisIt() and thatIt().
 
 ## 10. changed import statement
-In the file MethodDescriptor.scala : changed "import scala.collection.Seq" to "import scala.collection.immutable.Seq". 
+In the file MethodDescriptor.scala, i changed "import scala.collection.Seq" to "import scala.collection.immutable.Seq". 
 @migration("scala.Seq is now scala.collection.immutable.Seq instead of scala.collection.Seq", "2.13.0")
+
+## 11. changed TraversableOnce to IterableOnce and FilterMonadic to With Filter.
+In file Chain.scala, i changed 
+"sealed trait Chain[@specialized(Int) +T]
+    extends TraversableOnce[T]
+    with  FilterMonadic[T, Chain[T]]
+    with Serializable { self =>"
+to 
+"sealed trait Chain[@specialized(Int) +T]
+    extends WithFilter[T, Chain[T]]
+    with IterableOnce[T]
+    with Serializable { self =>"
+https://www.scala-lang.org/api/2.13.3/scala/collection/WithFilter.html
+@deprecated("Use IterableOnce instead of TraversableOnce", "2.13.0")
