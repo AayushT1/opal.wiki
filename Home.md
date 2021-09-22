@@ -48,7 +48,7 @@ In the file MethodDescriptor.scala, i changed "import scala.collection.Seq" to "
 @migration("scala.Seq is now scala.collection.immutable.Seq instead of scala.collection.Seq", "2.13.0")
 
 ## 11. changed TraversableOnce to IterableOnce and FilterMonadic to With Filter.
-In file Chain.scala, i changed 
+In file Chain.scala, i changed \<cr>
 "sealed trait Chain[@specialized(Int) +T]
     extends TraversableOnce[T]
     with  FilterMonadic[T, Chain[T]]
