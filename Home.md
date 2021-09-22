@@ -42,3 +42,7 @@ In the method "private[opalj] def copy[X >: T](): (Chain[X], :&:[X]) = {" , chan
 
 ## 9. removed brackets in one file
 In the file ConstArray.scala, there was an error with the line while (thisIt.hasNext && thisIt() == thatIt()) { /*continue*/ }. The error went away when i removed the brackets from thisIt() and thatIt().
+
+## 10. changed import statement
+In the file MethodDescriptor.scala : changed "import scala.collection.Seq" to "import scala.collection.immutable.Seq". 
+@migration("scala.Seq is now scala.collection.immutable.Seq instead of scala.collection.Seq", "2.13.0")
