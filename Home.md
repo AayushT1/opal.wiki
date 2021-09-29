@@ -64,8 +64,9 @@ https://www.scala-lang.org/api/2.13.3/scala/collection/WithFilter.html <br /> <b
 @deprecated("Use IterableOnce instead of TraversableOnce", "2.13.0")
 
 ## 12. changed CanBuildFrom to BuildFrom
- In the file UIDSet.scala, i changed <br /><br />
-"implicit def canBuildFrom[T <: UID]: CanBuildFrom[UIDSet[_], T, UIDSet[T]] = {
+ In the file UIDSet.scala, i changed<br />
+```
+implicit def canBuildFrom[T <: UID]: CanBuildFrom[UIDSet[_], T, UIDSet[T]] = {
         new CanBuildFrom[UIDSet[_], T, UIDSet[T]] {
             override def apply(from: UIDSet[_]): UIDSetBuilder[T] = newBuilder[T]
             override def apply(): UIDSetBuilder[T] = newBuilder[T]
@@ -77,8 +78,11 @@ https://www.scala-lang.org/api/2.13.3/scala/collection/WithFilter.html <br /> <b
             override def apply(from: Any): UIDSetBuilder[T] =newBuilder[T]
             override def apply(): UIDSetBuilder[T] = newBuilder[T]
         }
-    }"<br /><br /> to<br /> <br/>
-"implicit def buildFrom[T <: UID]: BuildFrom[UIDSet[_], T, UIDSet[T]] = {
+    }
+```
+ <br /> to <br />
+```
+implicit def buildFrom[T <: UID]: BuildFrom[UIDSet[_], T, UIDSet[T]] = {
         new BuildFrom[UIDSet[_], T, UIDSet[T]] {
             override def apply(from: UIDSet[_]): UIDSetBuilder[T] = newBuilder[T]
             override def apply(): UIDSetBuilder[T] = newBuilder[T]
@@ -90,6 +94,8 @@ https://www.scala-lang.org/api/2.13.3/scala/collection/WithFilter.html <br /> <b
             override def apply(from: Any): UIDSetBuilder[T] =newBuilder[T]
             override def apply(): UIDSetBuilder[T] = newBuilder[T]
         }
-    }"<br />
+    }
+```
 @deprecated("Use scala.collection.BuildFrom instead of CanBuildFrom", "2.13.0")<br />
-i also added "import scala.collection.BuildFrom", and removed "import scala.collection.generic.CanBuildFrom".
+i also added "import scala.collection.BuildFrom", and removed "import scala.collection.generic.CanBuildFrom". <br />
+There is still an error here. the newBuilder[T] must be fixed. 
