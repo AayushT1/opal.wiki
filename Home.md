@@ -58,5 +58,7 @@ to <br /> <br />
     extends WithFilter[T, Chain[T]] <br />
     with IterableOnce[T] <br />
     with Serializable { self =>" <br /> <br />
+
+Then i also added 'import scala.collection.WithFilter'.
 https://www.scala-lang.org/api/2.13.3/scala/collection/WithFilter.html <br /> <br />
 @deprecated("Use IterableOnce instead of TraversableOnce", "2.13.0")
