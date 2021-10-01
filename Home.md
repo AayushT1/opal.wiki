@@ -99,3 +99,47 @@ implicit def buildFrom[T <: UID]: BuildFrom[UIDSet[_], T, UIDSet[T]] = {
 @deprecated("Use scala.collection.BuildFrom instead of CanBuildFrom", "2.13.0")<br />
 i also added "import scala.collection.BuildFrom", and removed "import scala.collection.generic.CanBuildFrom". <br />
 There is still an error here. the newBuilder[T] must be fixed. 
+
+## 13. changed .view to .view.slice
+In the file ArrayMap.scala : In the function "override def equals(other: Any): Boolean = {" i changed 
+```
+(thatData.view(thisLength, thatLength).forall { _ eq null })
+```
+<br /> to <br /> 
+```
+thatData.view.slice(thisLength, thatLength).forall { _ eq null }
+```
+<br /> and <br /> 
+```
+(thisData.view(thatLength, thisLength).forall { _ eq null })
+```
+<br /> to <br /> 
+```
+thatData.view.slice(thisLength, thatLength).forall { _ eq null }
+```
+@deprecated("Use .view.slice(from, until) instead of .view(from, until)", "2.13.0")
+
+## 14. changed canBuildFrom to buildFrom
+In the file ConstArray.scala, i changed 
+```
+implicit def canBuildFrom[T <: AnyRef]: CanBuildFrom[ConstArray[_ <: AnyRef], T, ConstArray[T]] = {
+        new CanBuildFrom[ConstArray[_], T, ConstArray[T]] {
+            def apply(): Builder[T, ConstArray[T]] = newBuilder[T]()
+            def apply(from: ConstArray[_]): Builder[T, ConstArray[T]] = newBuilder[T](from.size)
+        }
+    }
+```
+<br /> to <br />
+```
+implicit def buildFrom[T <: AnyRef]: BuildFrom[ConstArray[_ <: AnyRef], T, ConstArray[T]] = {
+        new BuildFrom[ConstArray[_], T, ConstArray[T]] {
+            def apply(): Builder[T, ConstArray[T]] = newBuilder[T]()
+            def apply(from: ConstArray[_]): Builder[T, ConstArray[T]] = newBuilder[T](from.size)
+        }
+    }
+```
+## 15. changed some depreciated functions in file Chain.scala
+i changed GenTraversableOnce to IterableOnce, stream to LazyList,Traversable to Iterable, GenIterable to Iterable, CanBuildFrom to BuildFrom, .toStream to .to(LazyList)
+## 16. removed .seq  and added import in file Chain.scala
+changed "b ++= f(t).seq" to " b ++= f(t)". <br />
+added import scala.collection.mutable
