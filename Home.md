@@ -143,6 +143,39 @@ i changed GenTraversableOnce to IterableOnce, stream to LazyList,Traversable to 
 ## 16. removed .seq  and added import in file Chain.scala
 changed "b ++= f(t).seq" to " b ++= f(t)". <br />
 added import scala.collection.mutable
-## 17.changed .mapValues(f)
+## 17. changed .mapValues(f)
 i changed .mapValues(f) to .view.mapValues(f).toMap <br />
 @deprecated("Use .view.mapValues(f). A future version will include a strict version of this method (for now, .view.mapValues(f).toMap).", "2.13.0")
+## 18. changed Traversable to Iterable(not yet finished)
+i changed all Traversable to Iterable. then added the following two import lines: <br />
+import scala.collection.Iterable <br />
+import scala.collection.IterableOnce.
+## 19. changed foldLeft to iterator.foldLeft
+In the file IntSet.scala, i changed <br />
+```
+final def ++(that: TraversableOnce[Int]): T = that.foldLeft(this)(_ + _)
+```
+<br /> to <br />
+```  
+  final def ++(that: IterableOnce[Int]): T = that.iterator.foldLeft(this)(_ + _)
+```
+## 20. changed .filter to .iterator.filter
+in the file PropagationBasedCallGraphAnalysis.scala, i changed
+```
+newTypes.filter(_.isObjectType).foreach { instantiatedType =>
+```
+<br /> to <br />
+```
+newTypes.iterator.filter(_.isObjectType).foreach { instantiatedType =>
+```
+ @deprecated("Use .iterator.filter(...) instead", "2.13.0")
+## 21. changed import statement
+In file PropagationBasedCGState.scala, i changed 
+```
+import scala.collection.JavaConverters._
+```
+to
+```
+import scala.jdk.CollectionConverters._
+```
+@deprecated("Use `scala.jdk.CollectionConverters` instead", "2.13.0")
