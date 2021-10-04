@@ -143,3 +143,6 @@ i changed GenTraversableOnce to IterableOnce, stream to LazyList,Traversable to 
 ## 16. removed .seq  and added import in file Chain.scala
 changed "b ++= f(t).seq" to " b ++= f(t)". <br />
 added import scala.collection.mutable
+## 17.changed .mapValues(f)
+i changed .mapValues(f) to .view.mapValues(f).toMap <br />
+@deprecated("Use .view.mapValues(f). A future version will include a strict version of this method (for now, .view.mapValues(f).toMap).", "2.13.0")
