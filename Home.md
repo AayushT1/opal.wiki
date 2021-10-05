@@ -170,7 +170,7 @@ newTypes.iterator.filter(_.isObjectType).foreach { instantiatedType =>
 ```
  @deprecated("Use .iterator.filter(...) instead", "2.13.0")
 ## 21. changed import statement
-In file PropagationBasedCGState.scala, i changed 
+i changed 
 ```
 import scala.collection.JavaConverters._
 ```
@@ -179,3 +179,8 @@ to
 import scala.jdk.CollectionConverters._
 ```
 @deprecated("Use `scala.jdk.CollectionConverters` instead", "2.13.0")
+
+## 22. changed .toIterator 
+i changed .toIterator to .iterator, and .nonEmpty to .iterator.nonEmpty<br /> 
+@deprecated("Use .iterator instead of .toIterator", "2.13.0") <br />
+
