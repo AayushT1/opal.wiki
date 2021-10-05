@@ -146,8 +146,8 @@ added import scala.collection.mutable
 ## 17. changed .mapValues(f)
 i changed .mapValues(f) to .view.mapValues(f).toMap <br />
 @deprecated("Use .view.mapValues(f). A future version will include a strict version of this method (for now, .view.mapValues(f).toMap).", "2.13.0")
-## 18. changed Traversable to Iterable(not yet finished)
-i changed all Traversable to Iterable. then added the following two import lines: <br />
+## 18. changed Traversable to Iterable, and TraversableOnce to IterableOnce
+i changed all Traversable to Iterable, and TraversableOnce to IterableOnce. then added the following two import lines: <br />
 import scala.collection.Iterable <br />
 import scala.collection.IterableOnce.
 ## 19. changed foldLeft to iterator.foldLeft
