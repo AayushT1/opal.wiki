@@ -260,3 +260,17 @@ def flatMap[B,That](
 ```
 I am not sure if removing override brings unwanted changes in the code
 
+## 25. changed SetLike to SetOps
+in the file UIDSet.scala, i changed 
+```
+sealed abstract class UIDSet[T <: UID]
+    extends scala.collection.immutable.Set[T]
+    with scala.collection.SetLike[T, UIDSet[T]] { set =>
+```
+to
+```
+sealed abstract class UIDSet[T <: UID]
+    extends scala.collection.immutable.Set[T]
+    with scala.collection.SetOps[T, Set, UIDSet[T]] { set =>
+```
+SetLike no longer exists in scala 2.13.6 library.
