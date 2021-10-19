@@ -159,6 +159,18 @@ final def ++(that: TraversableOnce[Int]): T = that.foldLeft(this)(_ + _)
 ```  
   final def ++(that: IterableOnce[Int]): T = that.iterator.foldLeft(this)(_ + _)
 ```
+And also in the file IntArrayStack.scala, i changed <br />
+```
+def fromSeq(seq: IterableOnce[Int]): IntArrayStack = {
+        seq.foldLeft(new IntArrayStack(8))(_ += _)
+    }
+```
+to
+```
+def fromSeq(seq: IterableOnce[Int]): IntArrayStack = {
+        seq.iterator.foldLeft(new IntArrayStack(8))(_ += _)
+    }
+```
 ## 20. changed .filter to .iterator.filter
 in the file PropagationBasedCallGraphAnalysis.scala, i changed
 ```
@@ -206,3 +218,45 @@ implicit def buildFrom[T <: AnyRef]: BuildFrom[ConstArray[_ <: AnyRef], T, Const
     }
 ```
 need to replace ??? with a suitable type.
+
+## 24. changed some things in method "flatMap" in Chain.scala (not sure if what i did was 100% accurate)
+i changed 
+```
+override def flatMap[B, That](
+            f: T => IterableOnce[B]
+        )(
+            implicit
+            bf: BuildFrom[Chain[T], B, That]
+        ): Chain = {
+            val list = self
+            val b = bf(list)
+            var rest = list
+            while (rest.nonEmpty) {
+                val x = rest.head
+                if (p(x)) b ++= f(x)
+                rest = rest.tail
+            }
+            b.result()
+        }
+```
+to
+```
+def flatMap[B,That](
+            f: T => IterableOnce[B]
+        )(
+            implicit
+            bf: BuildFrom[Chain[T], B, That]
+        ): That = {
+            val list = self
+            val b = bf(list)
+            var rest = list
+            while (rest.nonEmpty) {
+                val x = rest.head
+                if (p(x)) b ++= f(x)
+                rest = rest.tail
+            }
+            b.result()
+        }
+```
+I am not sure if removing override brings unwanted changes in the code
+
