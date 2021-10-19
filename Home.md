@@ -181,6 +181,28 @@ import scala.jdk.CollectionConverters._
 @deprecated("Use `scala.jdk.CollectionConverters` instead", "2.13.0")
 
 ## 22. changed .toIterator 
-i changed .toIterator to .iterator, and .nonEmpty to .iterator.nonEmpty<br /> 
+i changed .toIterator to .iterator<br /> 
 @deprecated("Use .iterator instead of .toIterator", "2.13.0") <br />
 
+## 23. corrected the mistake of newBuilder in File ConstArray.scala (not completed yet)
+changed 
+```
+implicit def buildFrom[T <: AnyRef]: BuildFrom[ConstArray[_ <: AnyRef], T, ConstArray[T]] = {
+        new BuildFrom[ConstArray[_], T, ConstArray[T]] {
+            def apply(): Builder[T, ConstArray[T]] = newBuilder[T]()
+            def apply(from: ConstArray[_]): Builder[T, ConstArray[T]] = newBuilder[T](from.size)
+        }
+    }
+```
+to
+```
+implicit def buildFrom[T <: AnyRef]: BuildFrom[ConstArray[_ <: AnyRef], T, ConstArray[T]] = {
+        new BuildFrom[ConstArray[_], T, ConstArray[T]] {
+         //   def apply(): Builder[T, ConstArray[T]] = newBuilder()
+           def newBuilder(from: ConstArray[_]): Builder[T, ConstArray[T]] = ConstArray.newBuilder[T]()
+
+            override def fromSpecific(from: ConstArray[_])(it: IterableOnce[T]): ConstArray[T] = ???
+        }
+    }
+```
+need to replace ??? with a suitable type.
