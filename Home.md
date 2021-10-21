@@ -345,3 +345,26 @@ implicit def canBuildFrom[N >: Null <: AnyRef]: BuildFrom[RefArrayStack[N], N, R
 ```
 Still need to find out what to put instead of ???
 
+## 29. made changes to the method buildUIDSet in the file UIDSet.scala(not completed yet)
+i changed 
+```
+def buildUIDSet[T <: UID]: BuildFrom[Any, T, UIDSet[T]] = {
+        new BuildFrom[Any, T, UIDSet[T]] {
+            override def apply(from: Any): UIDSetBuilder[T] = newBuilder[T]
+            override def apply(): UIDSetBuilder[T] = newBuilder[T]
+        }
+    }
+```
+to
+```
+def buildUIDSet[T <: UID]: BuildFrom[Any, T, UIDSet[T]] = {
+        new BuildFrom[Any, T, UIDSet[T]] {
+          //  override def apply(from: Any): UIDSetBuilder[T] = newBuilder[T]
+            def newBuilder(from: UIDSet[Any]):Builder[T,UIDSet[T]]=UIDSet.newBuilder[T]
+
+            //override def apply(): UIDSetBuilder[T] = newBuilder[T]
+            override def fromSpecific(from: Any)(it: IterableOnce[T]): UIDSet[T] = ???
+        }
+    }
+```
+Still need to figure out what to put instead of ???
