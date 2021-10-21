@@ -320,3 +320,28 @@ implicit def canBuildFrom: BuildFrom[IntArrayStack, Int, IntArrayStack] = {
     }
 ```
 Still need to figure out what to put instead of ???
+
+## 28. made changes to method canBuildFrom in the file RefArrayStack.scala(not completed yet)
+i changed 
+```
+implicit def canBuildFrom[N >: Null <: AnyRef]: generic.CanBuildFrom[RefArrayStack[N], N, RefArrayStack[N]] = {
+        new generic.CanBuildFrom[RefArrayStack[N], N, RefArrayStack[N]] {
+            def apply(): mutable.Builder[N, RefArrayStack[N]] = newBuilder
+            def apply(from: RefArrayStack[N]): mutable.Builder[N, RefArrayStack[N]] = newBuilder
+        }
+    }
+```
+to
+```
+implicit def canBuildFrom[N >: Null <: AnyRef]: BuildFrom[RefArrayStack[N], N, RefArrayStack[N]] = {
+        new BuildFrom[RefArrayStack[N], N, RefArrayStack[N]] {
+           // def apply(): mutable.Builder[N, RefArrayStack[N]] = newBuilder
+            def newBuilder(from: RefArrayStack[N]): mutable.Builder[N,RefArrayStack[N]]=RefArrayStack.newBuilder[N]
+
+            //def apply(from: RefArrayStack[N]): mutable.Builder[N, RefArrayStack[N]] = newBuilder
+            override def fromSpecific(from: RefArrayStack[N])(it: IterableOnce[N]): RefArrayStack[N] = ???
+        }
+    }
+```
+Still need to find out what to put instead of ???
+
