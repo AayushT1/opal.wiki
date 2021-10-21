@@ -275,7 +275,7 @@ sealed abstract class UIDSet[T <: UID]
 ```
 SetLike no longer exists in scala 2.13.6 library.
 
-## 26. made changes to method buildFrom in the file UIDSet.scala (not completed
+## 26. made changes to method buildFrom in the file UIDSet.scala (not completed)
 i changed 
 ```
 implicit def buildFrom[T <: UID]: BuildFrom[UIDSet[_], T, UIDSet[T]] = {
