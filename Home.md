@@ -295,3 +295,28 @@ implicit def buildFrom[T <: UID]: BuildFrom[UIDSet[_], T, UIDSet[T]] = {
     }
 ```
 Still need to find out what to put instead of ???
+
+## 27. made changes to method canBuildFrom in file IntArrayStack.scala(not completed yet)
+i changed 
+```
+implicit def canBuildFrom: BuildFrom[IntArrayStack, Int, IntArrayStack] = {
+        new BuildFrom[IntArrayStack, Int, IntArrayStack] {
+            def apply(): mutable.Builder[Int, IntArrayStack] = newBuilder
+            def apply(from: IntArrayStack): mutable.Builder[Int, IntArrayStack] = newBuilder()
+        }
+    }
+```
+to
+```
+implicit def canBuildFrom: BuildFrom[IntArrayStack, Int, IntArrayStack] = {
+        new BuildFrom[IntArrayStack, Int, IntArrayStack] {
+
+           // def apply(): mutable.Builder[Int, IntArrayStack] = newBuilder
+            def newBuilder(from: IntArrayStack): mutable.Builder[Int,IntArrayStack]=IntArrayStack.newBuilder
+
+            // def apply(from: IntArrayStack): mutable.Builder[Int, IntArrayStack] = newBuilder()
+            override def fromSpecific(from: IntArrayStack)(it: IterableOnce[UByte]): IntArrayStack = ???
+        }
+    }
+```
+Still need to figure out what to put instead of ???
