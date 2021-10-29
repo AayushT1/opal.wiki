@@ -372,7 +372,7 @@ Still need to figure out what to put instead of ???
 ## Errors that still exist
 At the moment there are 31 errors in the code.
 ### 1. Import statements<br />
-        Most of the errors  state that some import statements have not been used. For example: "import scala.compat._" in files IntSet.scala, RefIterator.scala, etc.
+Most of the errors  state that some import statements have not been used. For example: "import scala.compat._" in files IntSet.scala, RefIterator.scala, etc.
 ### 2. Compatible codes
         There are some codes that have not been compatible with 2.13.6 yet. For example: "IndexedSeqLike" . This doesn't exist in scala 2.13.6 anymore. I havent found its compatible counterpart. I think it could be IndexedSeqOps, but I'm not quite sure.
 
