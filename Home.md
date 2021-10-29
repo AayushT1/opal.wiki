@@ -370,12 +370,18 @@ def buildUIDSet[T <: UID]: BuildFrom[Any, T, UIDSet[T]] = {
 Still need to figure out what to put instead of ???
 
 ## Errors that still exist
+At the moment there are 31 errors in the code.
 ### 1. Import statements<br />
-        There are a few errors which state that some import statements have not been used. For example: "import scala.compat._" in files IntSet.scala, RefIterator.scala, etc.
+        Most of the errors  state that some import statements have not been used. For example: "import scala.compat._" in files IntSet.scala, RefIterator.scala, etc.
 ### 2. Compatible codes
         There are some codes that have not been compatible with 2.13.6 yet. For example: "IndexedSeqLike" . This doesn't exist in scala 2.13.6 anymore. I havent found its compatible counterpart. I think it could be IndexedSeqOps, but I'm not quite sure.
 
 ### 3.new Builder method in the file UIDSet.scala
         There is an error with the new Builder method in the file UIDSet.scala. The error says "private method newBuilder in <$anon: scala.collection.BuildFrom[Any,T,org.opalj.collection.immutable.UIDSet[T]]> is never used."
 
-#### 4.
+### 4. "import scala.collection.parallel.ExecutionContextTaskSupport"
+        The error is that scala.collection.parallel doesn't exist in 2.13.6 anymore and there is also no ExecutionContextTaskSupport anymore. still need to find compatible code for that.
+### 5. "parallelismLevel" in the file package.scala
+         In the line "override def parallelismLevel: Int = NumberOfThreadsForCPUBoundTasks", there is an error saying "private method parallelismLevel in <$anon: <error>> is never used."
+### 6. HashMap in Graph.scala
+         In the line "val nToIndex = new HashMap[N, Int] { override def initialSize = size }", there is an error saying "inheritance from class HashMap in package mutable is deprecated (since 2.13.0): HashMap will be made final; use .withDefault for the common use case of computing a default value"
